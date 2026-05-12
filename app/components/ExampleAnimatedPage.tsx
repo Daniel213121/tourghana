@@ -82,7 +82,7 @@ const ExampleAnimatedPage = () => {
             Ghana Destinations
           </h2>
           <p className="text-xl text-gray-600 mt-4">
-            Scroll to discover more about Ghana's beautiful locations
+            Scroll to discover more about Ghana&apos;s beautiful locations
           </p>
         </div>
 

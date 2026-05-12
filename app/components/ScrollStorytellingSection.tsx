@@ -72,7 +72,7 @@ const ScrollStorytellingSection = () => {
 
       // Destination cards stagger reveal
       const cards = document.querySelectorAll('.destination-card');
-      cards.forEach((card, index) => {
+      cards.forEach((card) => {
         gsap.set(card, { yPercent: 50, opacity: 0 });
         
         gsap.to(card, {

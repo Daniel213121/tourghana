@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import LoadingScreen from './LoadingScreen';
 
 interface LoadingProviderProps {
@@ -11,7 +11,6 @@ interface LoadingProviderProps {
 const LoadingProvider = ({ children }: LoadingProviderProps) => {
   const [loading, setLoading] = useState(false);
   const [isClient, setIsClient] = useState(false);
-  const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -19,16 +18,6 @@ const LoadingProvider = ({ children }: LoadingProviderProps) => {
   }, []);
 
   useEffect(() => {
-    // Show loading when navigation starts
-    const handleStart = () => {
-      setLoading(true);
-    };
-
-    // Hide loading when navigation completes
-    const handleComplete = () => {
-      setLoading(false);
-    };
-
     // For app directory, we need to listen to pathname changes
     setLoading(false);
   }, [pathname]);

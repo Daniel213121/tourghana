@@ -70,7 +70,7 @@ export const destinationSlides = [
     title: "Ashanti Cultural Center",
     subtitle: "Kingdom of Gold",
     description: "Discover the rich traditions of the Ashanti people. Visit royal palaces, see traditional crafts, and learn about the famous Golden Stool.",
-    image: "/images/kumasi-cultural-center.jpg",
+    image: "/images/tour-heritage.jpg",
     category: "Cultural Heritage"
   }
 ];

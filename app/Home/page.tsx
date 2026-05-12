@@ -6,12 +6,10 @@ import MotionWrapper, { MotionStaggerContainer } from '../components/MotionWrapp
 import ScrollStorytellingSection from '../components/ScrollStorytellingSection';
 import AppleStyleScrollSection from '../components/AppleStyleScrollSection';
 import Slider from '../components/Slider';
-import { 
-  popularDestinations, 
-  tourCategories, 
-  destinationSlides, 
-  testimonialSlides, 
-  tourSlides 
+import {
+  destinationSlides,
+  testimonialSlides,
+  tourSlides
 } from '../constant/constant';
 import Image from 'next/image';
 
@@ -111,7 +109,7 @@ const HomePage = () => {
               Featured Destinations
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Explore Ghana's most breathtaking locations through our curated selection of must-visit destinations
+              Explore Ghana&apos;s most breathtaking locations through our curated selection of must-visit destinations
             </p>
           </MotionWrapper>
 
@@ -156,7 +154,7 @@ const HomePage = () => {
       </section>
 
       {/* Popular Destinations Grid */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-20 px-4 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <MotionWrapper variant="slideUp" className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style={{ color: '#007847' }}>
@@ -167,65 +165,61 @@ const HomePage = () => {
             </p>
           </MotionWrapper>
 
-          <MotionStaggerContainer 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-            staggerDelay={0.1}
+          <MotionStaggerContainer
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            staggerDelay={0.08}
           >
-            {popularDestinations.slice(0, 8).map((destination, index) => {
-              // Map destination names to image files
-              const imageMap: { [key: string]: string } = {
-                'Cape Coast Castle': 'cape-coast-castle.jpg',
-                'Kakum National Park': 'kakum-national-park.jpg',
-                'Mole National Park': 'mole-national-park.jpg',
-                'Lake Volta': 'lake-volta.jpg',
-                'Ashanti Cultural Sites': 'kumasi-cultural-center.jpg',
-                'Ada Foah': 'ada-foah.jpg',
-                'Elmina Castle': 'elmina-castle.jpg',
-                'Kwame Nkrumah Memorial': 'nkrumah-memorial.jpg'
-              };
-              
-              return (
-                <MotionWrapper 
-                  key={index}
-                  variant="scale" 
-                  delay={index * 0.1}
-                  className="group"
+            {[
+              { name: 'Cape Coast Castle',       image: '/images/cape-coast-castle.jpg',                       tag: 'History'   },
+              { name: 'Kakum National Park',     image: '/images/kakum-national-park.jpeg',                    tag: 'Nature'    },
+              { name: 'Mole National Park',      image: '/images/mole-national-park.jpg',                      tag: 'Safari'    },
+              { name: 'Lake Volta',              image: '/images/lake-volta.jpg',                              tag: 'Adventure' },
+              { name: 'Ashanti Cultural Sites',  image: '/images/tour-heritage.jpg',                           tag: 'Culture'   },
+              { name: 'Ada Foah',                image: '/images/ransford-quaye-RCAUud6Wcmo-unsplash.jpg',     tag: 'Beach'     },
+              { name: 'Elmina Castle',           image: '/images/ghana-hero-landscape-1.jpg',                  tag: 'History'   },
+              { name: 'Kwame Nkrumah Memorial',  image: '/images/kojo-nana-GtnFtsPXKME-unsplash.jpg',         tag: 'Culture'   },
+            ].map((dest, index) => (
+              <MotionWrapper key={index} variant="scale" delay={index * 0.08} className="group">
+                <motion.div
+                  whileHover={{ y: -8 }}
+                  className="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 group-hover:shadow-xl transition-all duration-300 cursor-pointer"
                 >
-                  <motion.div
-                    whileHover={{ y: -10 }}
-                    className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 transition-all duration-300 group-hover:shadow-xl"
-                  >
-                    {/* Image with placeholder */}
-                    <div className="h-48 relative bg-gradient-to-br from-yellow-400 via-red-500 to-green-600">
-                      <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all duration-300"></div>
-                      {/* Uncomment when you add images:
-                      <Image 
-                        src={`/images/${imageMap[destination] || 'placeholder.jpg'}`}
-                        alt={destination}
-                        fill
-                        className="object-cover"
-                      />
-                      */}
-                    </div>
-                    
-                    <div className="p-6">
-                      <h3 className="text-lg font-semibold mb-2" style={{ color: '#007847' }}>
-                        {destination}
-                      </h3>
-                      <p className="text-gray-600 text-sm">
-                        Discover the beauty and history of this amazing location
-                      </p>
-                    </div>
-                  </motion.div>
-                </MotionWrapper>
-              );
-            })}
+                  <div className="relative h-52 overflow-hidden">
+                    <Image
+                      src={dest.image}
+                      alt={dest.name}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                    <span
+                      className="absolute top-3 left-3 text-xs font-bold px-3 py-1 rounded-full shadow"
+                      style={{ backgroundColor: '#FCD116', color: '#007847' }}
+                    >
+                      {dest.tag}
+                    </span>
+                  </div>
+                  <div className="p-5 flex items-center justify-between">
+                    <h3 className="text-sm font-semibold leading-snug" style={{ color: '#007847' }}>
+                      {dest.name}
+                    </h3>
+                    <span
+                      className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold ml-2"
+                      style={{ backgroundColor: '#EF3340' }}
+                    >
+                      →
+                    </span>
+                  </div>
+                </motion.div>
+              </MotionWrapper>
+            ))}
           </MotionStaggerContainer>
         </div>
       </section>
 
       {/* Tour Categories Section */}
-      <section className="py-20 px-4" style={{ backgroundColor: '#f8f9fa' }}>
+      <section className="py-20 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
           <MotionWrapper variant="slideUp" className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" style={{ color: '#EF3340' }}>
@@ -236,34 +230,52 @@ const HomePage = () => {
             </p>
           </MotionWrapper>
 
-          <MotionStaggerContainer 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-            staggerDelay={0.15}
+          <MotionStaggerContainer
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            staggerDelay={0.1}
           >
-            {tourCategories.map((category, index) => (
-              <MotionWrapper 
-                key={index}
-                variant="slideUp" 
-                delay={index * 0.15}
-              >
+            {[
+              { name: 'Cultural Tours',    image: '/images/tour-heritage.jpg',                       desc: 'Explore ancient kingdoms and living traditions' },
+              { name: 'Adventure Tours',   image: '/images/waterfall.jpg',                           desc: 'Hike, kayak and discover Ghana\'s wild side' },
+              { name: 'Wildlife Safari',   image: '/images/mole-national-park.jpg',                  desc: 'Spot elephants and exotic birds up close' },
+              { name: 'Beach & Coastal',   image: '/images/ransford-quaye-RCAUud6Wcmo-unsplash.jpg', desc: 'Relax on pristine Atlantic shores' },
+              { name: 'Historical Sites',  image: '/images/cape-coast-castle.jpg',                   desc: 'Walk through centuries of rich Ghanaian history' },
+              { name: 'Festival & Events', image: '/images/kojo-nana-GtnFtsPXKME-unsplash.jpg',     desc: 'Celebrate vibrant culture and community spirit' },
+            ].map((cat, index) => (
+              <MotionWrapper key={index} variant="scale" delay={index * 0.1}>
                 <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-white p-8 rounded-xl shadow-lg text-center cursor-pointer border-2 border-transparent hover:border-yellow-400 transition-all duration-300"
+                  whileHover={{ y: -6 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="group relative h-72 rounded-2xl overflow-hidden cursor-pointer shadow-lg"
                 >
-                  <div className="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center"
-                       style={{ backgroundColor: '#FCD116' }}>
-                    <span className="text-2xl" style={{ color: '#007847' }}>
-                      {index === 0 ? '🏛️' : index === 1 ? '🏔️' : index === 2 ? '🦁' : 
-                       index === 3 ? '🏖️' : index === 4 ? '📿' : '🎭'}
-                    </span>
+                  <Image
+                    src={cat.image}
+                    alt={cat.name}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                  {/* Base dark gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  {/* Hover colour tint */}
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity duration-500"
+                    style={{ backgroundColor: '#FCD116' }}
+                  />
+                  {/* Text */}
+                  <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                    <h3 className="text-xl font-bold mb-1">{cat.name}</h3>
+                    <p className="text-sm text-white/80 leading-snug translate-y-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                      {cat.desc}
+                    </p>
                   </div>
-                  <h3 className="text-xl font-semibold mb-4" style={{ color: '#007847' }}>
-                    {category}
-                  </h3>
-                  <p className="text-gray-600">
-                    Experience the best of Ghana through our {category.toLowerCase()} packages
-                  </p>
+                  {/* Arrow badge */}
+                  <div
+                    className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm opacity-0 group-hover:opacity-100 transition-all duration-300 scale-75 group-hover:scale-100"
+                    style={{ backgroundColor: '#FCD116', color: '#007847' }}
+                  >
+                    →
+                  </div>
                 </motion.div>
               </MotionWrapper>
             ))}
@@ -279,7 +291,7 @@ const HomePage = () => {
               What Our Travelers Say
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Don't just take our word for it - hear from real travelers who've experienced the magic of Ghana
+              Don&apos;t just take our word for it - hear from real travelers who&apos;ve experienced the magic of Ghana
             </p>
           </MotionWrapper>
 

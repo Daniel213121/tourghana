@@ -13,7 +13,6 @@ const AppleStyleScrollSection = () => {
   const horizontalRef = useRef<HTMLDivElement>(null);
   const textMorphRef = useRef<HTMLDivElement>(null);
   const numbersRef = useRef<HTMLDivElement>(null);
-  const imageSequenceRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -50,17 +49,16 @@ const AppleStyleScrollSection = () => {
             opacity: 1,
             scale: 1,
             duration: 1,
+            onComplete: () => {
+              if (index > 0) {
+                gsap.to(texts[index - 1], { opacity: 0, scale: 0.8, duration: 0.5 });
+              }
+            },
             scrollTrigger: {
               trigger: text,
               start: 'top 60%',
               end: 'bottom 40%',
               scrub: 1,
-              onComplete: () => {
-                // Hide previous text
-                if (index > 0) {
-                  gsap.to(texts[index - 1], { opacity: 0, scale: 0.8, duration: 0.5 });
-                }
-              }
             }
           });
         });
@@ -91,7 +89,7 @@ const AppleStyleScrollSection = () => {
 
       // Image reveal sequence
       const imageCards = document.querySelectorAll('.image-reveal-card');
-      imageCards.forEach((card, index) => {
+      imageCards.forEach((card) => {
         const image = card.querySelector('.card-image');
         const overlay = card.querySelector('.card-overlay');
         
@@ -146,7 +144,7 @@ const AppleStyleScrollSection = () => {
                 Heritage
               </h3>
               <p className="text-xl sm:text-2xl opacity-90 leading-relaxed">
-                Discover the rich traditions of Ghana's diverse ethnic groups and their timeless customs
+                Discover the rich traditions of Ghana&apos;s diverse ethnic groups and their timeless customs
               </p>
             </div>
           </section>
@@ -227,7 +225,7 @@ const AppleStyleScrollSection = () => {
           {/* Third text block */}
           <div className="morph-text mb-8">
             <h2 className="text-4xl sm:text-5xl lg:text-7xl font-bold" style={{ color: '#FCD116' }}>
-              It's an Experience
+              It&apos;s an Experience
             </h2>
           </div>
 
@@ -285,37 +283,51 @@ const AppleStyleScrollSection = () => {
             {[
               {
                 title: 'Golden Stool Heritage',
-                description: 'Explore the sacred symbols of Ashanti royalty and discover the stories behind Ghana\'s most revered artifacts',
-                bgColor: '#FCD116'
+                description: 'Explore the sacred symbols of Ashanti royalty and discover the stories behind Ghana&apos;s most revered artifacts',
+                image: '/images/tour-heritage.jpg',
+                accent: '#FCD116',
               },
               {
                 title: 'Atlantic Coast Journey',
                 description: 'Walk the historic shores where cultures met and civilizations flourished for centuries',
-                bgColor: '#EF3340'
+                image: '/images/ransford-quaye-RCAUud6Wcmo-unsplash.jpg',
+                accent: '#EF3340',
               },
               {
                 title: 'Rainforest Canopy Walk',
-                description: 'Experience the world from 40 meters above ground through pristine West African rainforest',
-                bgColor: '#007847'
-              }
+                description: 'Experience the world from 40 metres above ground through pristine West African rainforest',
+                image: '/images/kakum-national-park.jpeg',
+                accent: '#007847',
+              },
             ].map((experience, index) => (
-              <div key={index} className="image-reveal-card relative h-96 rounded-2xl overflow-hidden">
-                <div 
-                  className="card-image absolute inset-0 bg-gradient-to-r opacity-80"
-                  style={{ 
-                    background: `linear-gradient(135deg, ${experience.bgColor}40, ${experience.bgColor}80)`
-                  }}
-                ></div>
-                
-                <div className="card-overlay absolute inset-0 bg-white z-10"></div>
-                
-                <div className="relative z-20 h-full flex items-center justify-center p-8">
-                  <div className="text-center text-white max-w-2xl">
-                    <h3 className="text-3xl sm:text-4xl font-bold mb-6">{experience.title}</h3>
-                    <p className="text-lg sm:text-xl leading-relaxed opacity-90">
-                      {experience.description}
-                    </p>
-                  </div>
+              <div key={index} className="image-reveal-card relative h-[28rem] rounded-2xl overflow-hidden shadow-2xl">
+                {/* Real photo — GSAP scales this div from 1.3 → 1 */}
+                <div className="card-image absolute inset-0">
+                  <Image
+                    src={experience.image}
+                    alt={experience.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1280px) 100vw, 1280px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10" />
+                </div>
+
+                {/* White overlay that GSAP slides away */}
+                <div className="card-overlay absolute inset-0 bg-white z-10" />
+
+                {/* Text — sits above overlay so it only shows after reveal */}
+                <div className="relative z-20 h-full flex flex-col justify-end p-8 sm:p-12">
+                  <span
+                    className="inline-block w-10 h-1 rounded mb-4"
+                    style={{ backgroundColor: experience.accent }}
+                  />
+                  <h3 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+                    {experience.title}
+                  </h3>
+                  <p className="text-lg sm:text-xl text-white/90 leading-relaxed max-w-2xl">
+                    {experience.description}
+                  </p>
                 </div>
               </div>
             ))}

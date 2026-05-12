@@ -197,7 +197,7 @@ const TestimonialSlide = ({ item }: { item: SliderItem }) => {
           
           {/* Quote */}
           <blockquote className="text-xl sm:text-2xl lg:text-3xl font-light leading-relaxed mb-8 italic">
-            "{item.description}"
+            &ldquo;{item.description}&rdquo;
           </blockquote>
           
           {/* Author with Beautiful Avatar */}
